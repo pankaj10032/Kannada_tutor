@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ಕನ್ನಡ ಕಲಿಕೆ ವೇದಿಕೆ - Kannada Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">ಕನ್ನಡ ಕಲಿಕೆ ವೇದಿಕೆ</h1>
+            <nav class="nav">
+                <button class="nav-btn active" onclick="showView('recommendations')">ಶಿಫಾರಸುಗಳು</button>
+                <button class="nav-btn" onclick="showView('problems')">ಸಮಸ್ಯೆಗಳು</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Loading Spinner -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>ಲೋಡ್ ಆಗುತ್ತಿದೆ...</p>
+            </div>
+
+            <!-- Recommendations View -->
+            <div id="recommendations-view" class="view">
+                <h2 class="view-title">ವಿಷಯಗಳ ಆಯ್ಕೆ</h2>
+                <div id="concepts-grid" class="concepts-grid"></div>
+            </div>
+
+            <!-- Problems View -->
+            <div id="problems-view" class="view hidden">
+                <div class="problems-header">
+                    <h2 class="view-title">ಸಮಸ್ಯೆಗಳು</h2>
+                    <div class="filters">
+                        <button class="filter-btn active" onclick="filterProblems('all')">ಎಲ್ಲಾ</button>
+                        <button class="filter-btn" onclick="filterProblems('easy')">ಸುಲಭ</button>
+                        <button class="filter-btn" onclick="filterProblems('medium')">ಮಧ್ಯಮ</button>
+                        <button class="filter-btn" onclick="filterProblems('hard')">ಕಠಿಣ</button>
+                    </div>
+                    <input type="text" id="search-input" class="search-input" placeholder="ಸಮಸ್ಯೆಯನ್ನು ಹುಡುಕಿ..." onkeyup="searchProblems()">
+                </div>
+                <div id="problems-grid" class="problems-grid"></div>
+            </div>
+
+            <!-- Concept Detail View -->
+            <div id="concept-view" class="view hidden">
+                <button class="back-btn" onclick="goBack()">← ಹಿಂದೆ</button>
+                <div id="concept-content" class="concept-content"></div>
+            </div>
+
+            <!-- Problem Detail View -->
+            <div id="problem-view" class="view hidden">
+                <button class="back-btn" onclick="goBack()">← ಹಿಂದೆ</button>
+                <div id="problem-content" class="problem-content"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Audio Chat Widget -->
+    <div id="chat-widget" class="chat-widget">
+        <button id="chat-toggle" class="chat-toggle" onclick="toggleChat()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+            </svg>
+        </button>
+        <div id="chat-window" class="chat-window hidden">
+            <div class="chat-header">
+                <h3>ಆಡಿಯೊ ಚಾಟ್</h3>
+                <button class="chat-close" onclick="toggleChat()">✕</button>
+            </div>
+            <div id="chat-messages" class="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-text-input" class="chat-text-input" placeholder="ಸಂದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ..." onkeypress="handleChatKeyPress(event)">
+                <button class="chat-send-btn" onclick="sendTextMessage()">ಕಳುಹಿಸಿ</button>
+            </div>
+            <div class="chat-audio-controls">
+                <button id="record-btn" class="record-btn" onclick="toggleRecording()">
+                    <span id="record-icon">🎤</span>
+                    <span id="record-text">ರೆಕಾರ್ಡ್ ಪ್ರಾರಂಭಿಸಿ</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
